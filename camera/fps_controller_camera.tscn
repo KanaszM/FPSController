@@ -24,10 +24,13 @@ unique_name_in_owner = true
 [node name="CameraPivotShake" type="Node3D" parent="CameraRotationH/CameraPivotStepping/CameraRotationV/CameraPivotLanding/CameraPivotBobbing" unique_id=703967229]
 unique_name_in_owner = true
 
-[node name="Camera" type="Camera3D" parent="CameraRotationH/CameraPivotStepping/CameraRotationV/CameraPivotLanding/CameraPivotBobbing/CameraPivotShake" unique_id=867378552]
+[node name="CameraPivotTransition" type="Node3D" parent="CameraRotationH/CameraPivotStepping/CameraRotationV/CameraPivotLanding/CameraPivotBobbing/CameraPivotShake" unique_id=3729581044]
+unique_name_in_owner = true
+
+[node name="Camera" type="Camera3D" parent="CameraRotationH/CameraPivotStepping/CameraRotationV/CameraPivotLanding/CameraPivotBobbing/CameraPivotShake/CameraPivotTransition" unique_id=867378552]
 unique_name_in_owner = true
 fov = 65.0
 
-[node name="Hands" type="Node3D" parent="CameraRotationH/CameraPivotStepping/CameraRotationV/CameraPivotLanding/CameraPivotBobbing/CameraPivotShake/Camera" unique_id=2132825130]
+[node name="Hands" type="Node3D" parent="CameraRotationH/CameraPivotStepping/CameraRotationV/CameraPivotLanding/CameraPivotBobbing/CameraPivotShake/CameraPivotTransition/Camera" unique_id=2132825130]
 unique_name_in_owner = true
 script = ExtResource("2_hands")

@@ -10,6 +10,7 @@ const MAX_FOV: float = 179.0
 const MIN_LANDING_IMPACT: float = 0.001
 const MIN_BOBBING_SMOOTHING: float = 0.001
 const MIN_HORIZONTAL_SPEED: float = 0.01
+const MIN_POSE_TRANSITION_DURATION: float = 0.001
 
 const PIVOT_BOBBING_POWER: float = -10.0
 const SHAKE_INTERVAL: float = 30.0
@@ -20,6 +21,7 @@ const SHAKE_NOISE_STEP_2: float = 200.0
 #region Signals
 signal updated
 signal look_changed(look_angles: Vector2)
+signal pose_transition_finished
 #endregion
 
 #region Exports
@@ -47,6 +49,7 @@ signal look_changed(look_angles: Vector2)
 @onready var camera_pivot_landing := %CameraPivotLanding as Node3D
 @onready var camera_pivot_bobbing := %CameraPivotBobbing as Node3D
 @onready var camera_pivot_shake := %CameraPivotShake as Node3D
+@onready var camera_pivot_transition := %CameraPivotTransition as Node3D
 @onready var camera := %Camera as Camera3D
 @onready var hands := %Hands as FPSControllerHands
 #endregion
@@ -62,6 +65,7 @@ var _motion_speed: float
 var _fov_target: float
 var _bobbing_distance: float
 var _tween_landing: Tween
+var _tween_pose: Tween
 
 var _shake_noise: FastNoiseLite
 var _shake_time: float
@@ -183,6 +187,37 @@ func animate_landing(impact_amplitude: float) -> void:
 		camera_pivot_landing, ^"position:y", 0.0,
 		maxf(MIN_LANDING_IMPACT, data.fall_impact_rest_duration)
 		).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func set_pose(yaw: float, pitch: float, offset: Vector3) -> void:
+	if _tween_pose != null and _tween_pose.is_valid():
+		_tween_pose.kill()
+	
+	camera_rotation_h.rotation.y = yaw
+	camera_rotation_v.rotation.x = pitch
+	camera_pivot_transition.position = offset
+
+
+func animate_pose(
+	yaw: float,
+	pitch: float,
+	offset: Vector3,
+	duration: float,
+	trans_type: Tween.TransitionType = Tween.TRANS_SINE,
+	ease_type: Tween.EaseType = Tween.EASE_IN_OUT,
+	) -> void:
+		if _tween_pose != null and _tween_pose.is_valid():
+			_tween_pose.kill()
+		
+		var animation_duration: float = maxf(MIN_POSE_TRANSITION_DURATION, duration)
+		
+		_tween_pose = create_tween().set_parallel(true).set_trans(trans_type).set_ease(ease_type)
+		_tween_pose.tween_property(camera_rotation_h, ^"rotation:y", yaw, animation_duration)
+		_tween_pose.tween_property(camera_rotation_v, ^"rotation:x", pitch, animation_duration)
+		_tween_pose.tween_property(
+			camera_pivot_transition, ^"position", offset, animation_duration
+			)
+		_tween_pose.chain().tween_callback(pose_transition_finished.emit)
 
 
 func shake(strength: float, duration: float = 0.25) -> void:
