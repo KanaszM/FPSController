@@ -2,7 +2,7 @@
 class_name FPSController extends CharacterBody3D
 
 #region Constants
-const PACK_UID: StringName = &"uid://dlsx5ttt5rpdj"
+const PACK_UID: String = "uid://dlsx5ttt5rpdj"
 
 const MIN_STEP_HEIGHT: float = 0.01
 const MIN_JUMP_CEILING_CLEARANCE: float = 0.001
@@ -68,13 +68,15 @@ var _light_spot: SpotLight3D
 static func instantiate(
 	data_reference: FPSControllerData = null,
 	camera_data_reference: FPSControllerCameraData = null,
+	pack_uid_override: String = "",
 	) -> FPSController:
-		var pack: PackedScene = load(PACK_UID) as PackedScene
+		var pack_uid: String = PACK_UID if pack_uid_override.is_empty() else pack_uid_override
+		var pack: PackedScene = load(pack_uid) as PackedScene
 		
 		if pack == null or not pack.can_instantiate():
 			push_error(
 				"FPSController scene could not be loaded: %s!"
-				% ResourceUID.get_id_path(ResourceUID.text_to_id((PACK_UID)))
+				% ResourceUID.get_id_path(ResourceUID.text_to_id((pack_uid)))
 				)
 			return null
 		
