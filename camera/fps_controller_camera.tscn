@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b16xsdj61gw6d"]
 
-[ext_resource type="Script" uid="uid://bfgcy7jb8xc37" path="res://FPSController/camera/fps_controller_camera.gd" id="1_camera"]
-[ext_resource type="Script" uid="uid://b672bwisarhpm" path="res://FPSController/hands/fps_controller_hands.gd" id="2_hands"]
+[ext_resource type="Script" uid="uid://bfgcy7jb8xc37" path="res://modules/FPSController/camera/fps_controller_camera.gd" id="1_camera"]
+[ext_resource type="Script" uid="uid://b672bwisarhpm" path="res://modules/FPSController/hands/fps_controller_hands.gd" id="2_hands"]
 
 [node name="FPSControllerCamera" type="Node3D" unique_id=458903960]
 script = ExtResource("1_camera")
@@ -24,7 +24,7 @@ unique_name_in_owner = true
 [node name="CameraPivotShake" type="Node3D" parent="CameraRotationH/CameraPivotStepping/CameraRotationV/CameraPivotLanding/CameraPivotBobbing" unique_id=703967229]
 unique_name_in_owner = true
 
-[node name="CameraPivotTransition" type="Node3D" parent="CameraRotationH/CameraPivotStepping/CameraRotationV/CameraPivotLanding/CameraPivotBobbing/CameraPivotShake" unique_id=3729581044]
+[node name="CameraPivotTransition" type="Node3D" parent="CameraRotationH/CameraPivotStepping/CameraRotationV/CameraPivotLanding/CameraPivotBobbing/CameraPivotShake" unique_id=-565386252]
 unique_name_in_owner = true
 
 [node name="Camera" type="Camera3D" parent="CameraRotationH/CameraPivotStepping/CameraRotationV/CameraPivotLanding/CameraPivotBobbing/CameraPivotShake/CameraPivotTransition" unique_id=867378552]
