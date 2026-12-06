@@ -1,4 +1,4 @@
-@icon("resources/icons/fps_controller_data.svg")
+@icon("../resources/icons/fps_controller_data.svg")
 class_name FPSControllerData extends Resource
 
 #region Enums

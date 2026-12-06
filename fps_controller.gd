@@ -1,4 +1,4 @@
-@icon("resources/icons/fps_controller.svg")
+@icon("../resources/icons/fps_controller.svg")
 class_name FPSController extends CharacterBody3D
 
 #region Constants
