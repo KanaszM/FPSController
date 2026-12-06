@@ -30,9 +30,9 @@ enum LightMode {DISABLED, OMNI, SPOT}
 @export var move_run_toggled: bool
 
 @export_subgroup("Speeds", "move_speed_")
-@export_range(0.0, 25.0, 0.01, "or_greater") var move_speed_normal: float = 5.0
-@export_range(0.0, 25.0, 0.01, "or_greater") var move_speed_walk: float = 2.0
-@export_range(0.0, 25.0, 0.01, "or_greater") var move_speed_run: float = 10.0
+@export_range(0.0, 25.0, 0.01, "or_greater") var move_speed_normal: float = 2.5
+@export_range(0.0, 25.0, 0.01, "or_greater") var move_speed_walk: float = 1.0
+@export_range(0.0, 25.0, 0.01, "or_greater") var move_speed_run: float = 7.5
 
 @export_group("Jumping", "jump_")
 @export var jump_enabled: bool = true
