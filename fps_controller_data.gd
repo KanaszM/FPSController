@@ -19,7 +19,7 @@ enum LightMode {DISABLED, OMNI, SPOT}
 @export_group("Moving", "move_")
 @export var move_enabled: bool = true
 @export_range(0.0, 50.0, 0.01, "or_greater") var move_acceleration: float = 2.5
-@export_range(0.0, 50.0, 0.01, "or_greater") var move_friction: float = 5.0
+@export_range(0.0, 50.0, 0.01, "or_greater") var move_friction: float = 10.0
 
 @export_subgroup("Walking", "move_walk_")
 @export var move_walk_enabled: bool = true
