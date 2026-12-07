@@ -59,6 +59,9 @@ enum LightMode {DISABLED, OMNI, SPOT}
 @export_range(0.0, 1.0, 0.001) var fall_impact_max_amplitude: float = 0.45
 @export_range(0.0, 1.0, 0.001, "or_greater") var fall_impact_amplitude_multiplier: float = 0.225
 
+@export_group("Height", "height_")
+@export_range(0.0, 10.0, 0.001, "or_greater") var height_change_threshold: float = 1.0
+
 @export_group("Input", "input_")
 @export var input_move_left: StringName = &"fps_move_left"
 @export var input_move_right: StringName = &"fps_move_right"

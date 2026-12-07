@@ -16,6 +16,7 @@ signal landed(fall_distance: float, impact_amplitude: float)
 signal movement_started
 signal movement_stopped
 signal move_type_changed(move_type: FPSControllerData.MoveType)
+signal height_changed(new_height: float)
 #endregion
 
 #region Exports
@@ -59,6 +60,8 @@ var _jump_cooldown_remaining: float
 
 var _fall_tracking: bool
 var _fall_peak: float
+
+var _last_reported_height: float
 
 var _light_omni: OmniLight3D
 var _light_spot: SpotLight3D
@@ -205,6 +208,7 @@ func update() -> void:
 	_jump_cooldown_remaining = 0.0
 	_current_speed = maxf(0.0, data.move_speed_normal)
 	_set_movement_state(false, FPSControllerData.MoveType.NORMAL)
+	_last_reported_height = global_position.y
 	#endregion
 	
 	#region Camera Update
@@ -238,6 +242,8 @@ func set_disabled(state: bool) -> void:
 		if is_node_ready():
 			_set_movement_state(false, FPSControllerData.MoveType.NORMAL)
 	
+	set_physics_process(not state)
+	set_process_unhandled_input(not state)
 	disabled_changed.emit(state)
 
 
@@ -355,6 +361,10 @@ func _physics_process(delta: float) -> void:
 			camera_rig.smooth_step_from(previous_camera_height)
 	
 	_process_landing(was_grounded, flying)
+	
+	if absf(global_position.y - _last_reported_height) >= maxf(0.0, data.height_change_threshold):
+		_last_reported_height = global_position.y
+		height_changed.emit(roundf(_last_reported_height))
 	
 	if camera_sync_motion:
 		camera_rig.set_motion_state(velocity, _is_grounded, _is_moving, _current_speed)
