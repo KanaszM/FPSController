@@ -62,9 +62,6 @@ var _fall_tracking: bool
 var _fall_peak: float
 
 var _last_reported_height: float
-
-var _light_omni: OmniLight3D
-var _light_spot: SpotLight3D
 #endregion
 
 #region Public Methods
@@ -73,20 +70,24 @@ static func instantiate(
 	camera_data_reference: FPSControllerCameraData = null,
 	pack_uid_override: String = "",
 	) -> FPSController:
-		var pack_uid: String = PACK_UID if pack_uid_override.is_empty() else pack_uid_override
+		var custom_pack_uid_provided: bool = not pack_uid_override.is_empty()
+		var pack_uid: String = pack_uid_override if custom_pack_uid_provided else PACK_UID
 		var pack: PackedScene = load(pack_uid) as PackedScene
 		
 		if pack == null or not pack.can_instantiate():
-			push_error(
-				"FPSController scene could not be loaded: %s!"
-				% ResourceUID.get_id_path(ResourceUID.text_to_id((pack_uid)))
-				)
+			push_error("FPSController scene could not be loaded from UID: %s!" % pack_uid)
 			return null
 		
 		var instance := pack.instantiate() as FPSController
 		
 		if instance == null:
 			push_error("FPSController scene must have an FPSController root!")
+			return null
+		
+		if custom_pack_uid_provided and not instance is FPSController:
+			push_error(
+				"The provided custom pack with UID: %s, does not inherit FPSController!" % pack_uid
+				)
 			return null
 		
 		instance.data = data_reference
@@ -143,50 +144,6 @@ func update() -> void:
 	collision.position = Vector3(0.0, data.collision_height / 2.0, 0.0)
 	collision_layer = data.collision_layer
 	collision_mask = data.collision_mask
-	#endregion
-	
-	#region Light Update
-	var remove_omni_light: bool = (
-		data.light_mode == FPSControllerData.LightMode.DISABLED
-		or data.light_mode == FPSControllerData.LightMode.SPOT
-		)
-	var remove_spot_light: bool = (
-		data.light_mode == FPSControllerData.LightMode.DISABLED
-		or data.light_mode == FPSControllerData.LightMode.OMNI
-		)
-	var add_omni_light: bool = data.light_mode == FPSControllerData.LightMode.OMNI
-	var add_spot_light: bool = data.light_mode == FPSControllerData.LightMode.SPOT
-	
-	for child: Node in get_children():
-		if child is OmniLight3D:
-			_light_omni = child as OmniLight3D
-		
-		elif child is SpotLight3D:
-			_light_spot = child as SpotLight3D
-	
-	if remove_omni_light and _light_omni != null:
-		_light_omni.queue_free()
-	
-	if remove_spot_light and _light_spot != null:
-		_light_spot.queue_free()
-	
-	if add_omni_light:
-		if _light_omni == null:
-			_light_omni = OmniLight3D.new()
-			add_child(_light_omni)
-		
-		_light_omni.light_color = data.light_color
-		_light_omni.light_energy = data.light_size
-		_light_omni.position.y = data.light_height
-	
-	if add_spot_light:
-		if _light_spot == null:
-			_light_spot = SpotLight3D.new()
-			add_child(_light_spot)
-		
-		_light_spot.light_color = data.light_color
-		_light_spot.light_energy = data.light_size
-		_light_spot.position.y = data.light_height
 	#endregion
 	
 	#region Ray and Snapping Update

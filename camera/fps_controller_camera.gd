@@ -2,7 +2,7 @@
 class_name FPSControllerCamera extends Node3D
 
 #region Constants
-const PACK_UID: StringName = &"uid://b16xsdj61gw6d"
+const PACK_UID: String = "uid://b16xsdj61gw6d"
 
 const MAX_ANGLE: float = 89.0
 const MAX_FOV: float = 179.0
