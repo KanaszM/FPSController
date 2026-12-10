@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b16xsdj61gw6d" path="res://modules/FPSController/camera/fps_controller_camera.tscn" id="2_camera"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_body"]
-radius = 0.45
+radius = 0.4
 height = 1.95
 
 [node name="FPSController" type="CharacterBody3D" unique_id=593782198]
