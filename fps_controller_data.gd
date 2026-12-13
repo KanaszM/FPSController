@@ -3,7 +3,6 @@ class_name FPSControllerData extends Resource
 
 #region Enums
 enum MoveType {NORMAL, WALK, RUN}
-enum LightMode {DISABLED, OMNI, SPOT}
 #endregion
 
 #region Exports
