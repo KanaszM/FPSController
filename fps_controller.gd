@@ -260,8 +260,6 @@ func _ready() -> void:
 		(_is_disabled if _is_initialized else data != null and data.general_start_disabled)
 		and not camera_independent_input
 		)
-	
-	update()
 
 
 func _unhandled_input(event: InputEvent) -> void:
