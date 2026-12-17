@@ -86,11 +86,11 @@ gamepad look implementation or touch interface.
 
 Once initialization succeeds, the rig makes its `Camera3D` current and captures
 the mouse by default. With the recommended Input Map, W moves forward, Shift
-selects run, Ctrl selects walk, Space jumps, and Escape releases the mouse.
-Left-click recaptures it.
+selects run, Ctrl selects walk, Space jumps, and Escape toggles mouse capture
+(pressing it again recaptures).
 
 By default, releasing capture also rejects movement input; gravity and collision
-continue. Clicking a UI control may consume the event before the rig's
+continue. A focused UI control may consume the action before the rig's
 `_unhandled_input()` sees it. Use a host UI script to control capture explicitly
 when necessary.
 

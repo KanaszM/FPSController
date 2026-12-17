@@ -105,9 +105,8 @@ The host must configure the Input Map. No automatic registration is present.
 | `camera_current` | true | Set the nested camera's current state at readiness/on assignment |
 | `follow_parent` | true | Inherit parent transform; false uses top-level world transform |
 | `effects_enabled` | true | Enable visual offsets; false clears them immediately |
-| `input_enabled` | true | Allow automatic mouse look and click capture |
+| `input_enabled` | true | Allow automatic mouse look |
 | `capture_mouse_on_ready` | true | Capture on readiness when current and input permitted |
-| `capture_mouse_on_click` | true | Capture on unhandled left-button press |
 | `movement_fov_enabled` | true | Permit character-driven FOV updates |
 
 `input_enabled` does not stop scripted `look()`/`set_look()` commands or the

@@ -36,7 +36,6 @@ signal pose_transition_finished
 
 @export_group("Capture", "capture_")
 @export var capture_mouse_on_ready: bool = true
-@export var capture_mouse_on_click: bool = true
 
 @export_group("Movement", "movement_")
 @export var movement_fov_enabled: bool = true
@@ -56,6 +55,7 @@ signal pose_transition_finished
 
 #region Private Variables
 var _input_is_blocked: bool
+var _mouse_mode_before_release: Input.MouseMode
 
 var _motion_velocity: Vector3
 var _motion_grounded: bool
@@ -248,8 +248,11 @@ func reset_effects() -> void:
 
 #region Private Methods
 func _ready() -> void:
+	_mouse_mode_before_release = Input.MOUSE_MODE_CAPTURED
 	follow_parent = follow_parent
+	
 	update()
+	
 	camera.current = camera_current
 	
 	if capture_mouse_on_ready and _can_receive_input(false):
@@ -265,21 +268,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		and event.is_action_pressed(data.input_release_mouse)
 		and not event.is_echo()
 		):
-			set_mouse_captured(false)
-			get_viewport().set_input_as_handled()
-			return
-	
-	if not _can_receive_input(false):
-		return
-	
-	if (
-		capture_mouse_on_click
-		and event is InputEventMouseButton
-		and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT
-		and event.is_pressed()
-		and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED
-		):
-			set_mouse_captured(true)
+			_toggle_mouse_visibility()
 			get_viewport().set_input_as_handled()
 			return
 	
@@ -314,6 +303,15 @@ func _can_receive_input(require_capture: bool = true) -> bool:
 		input_enabled and not _input_is_blocked and camera.is_current()
 		and (not require_capture or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED)
 		)
+
+
+func _toggle_mouse_visibility() -> void:
+	if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = _mouse_mode_before_release
+		return
+	
+	_mouse_mode_before_release = Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _process_step_camera(delta: float) -> void:

@@ -24,11 +24,14 @@ inversion. Yaw is unrestricted; pitch is clamped between the negative downward
 limit and positive upward limit. Defaults are `60` degrees down and `80` up.
 `look_speed` defaults to `0.005` radians per screen-relative mouse unit.
 
-`capture_mouse_on_ready` and `capture_mouse_on_click` default to true.
-`set_mouse_captured()` directly changes Godot's global mouse mode. The configured
-release action still releases capture while the current rig is input-blocked,
-`input_enabled` is false, or look is disabled. A missing release action has no
-effect.
+`capture_mouse_on_ready` defaults to true. `set_mouse_captured()` directly
+changes Godot's global mouse mode. The configured release action toggles the
+mouse mode to `MOUSE_MODE_VISIBLE` and remembers whichever mode was active
+beforehand (captured, hidden, or otherwise), restoring it on the next press.
+This works regardless of `look_enabled`, `input_enabled`, or an external input
+block, so it also serves as a release/restore toggle for non-look rig modes
+(e.g. a hidden, uncaptured cursor driven by a separate script). A missing
+release action has no effect.
 
 Changing `camera_current` at runtime applies to the actual camera immediately.
 When other cameras switch the active view, inspect `camera.is_current()` for
@@ -44,7 +47,7 @@ setting, not every external camera switch.
 | Character | `movement_follows_camera` | `true` | Move relative to camera orientation rather than body orientation |
 | Character | `movement_requires_current_camera` | `true` | Require this rig's camera to be current for movement |
 | Character | `movement_requires_mouse_capture` | `true` | Require captured mouse for movement |
-| Rig | `input_enabled` | `true` | Enable automatic mouse look and click capture |
+| Rig | `input_enabled` | `true` | Enable automatic mouse look |
 | Rig | `follow_parent` | `true` | Inherit the parent's transform |
 | Rig | `movement_fov_enabled` | `true` | Permit character movement to choose FOV |
 | Rig | `effects_enabled` | `true` | Enable procedural visual offsets |
